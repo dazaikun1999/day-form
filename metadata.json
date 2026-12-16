@@ -1,0 +1,6 @@
+{
+  "name": "DAYFORM",
+  "description": "A minimalist, unified personal operating system for daily habits, health tracking, tasks, hydration, sleep, journal, and wellness analytics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

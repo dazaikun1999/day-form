@@ -1,0 +1,181 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User profile settings, targets, and daily completion maps",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "maxLength": 100 },
+        "waterT": { "type": "number" },
+        "sleepT": { "type": "number" },
+        "stepsT": { "type": "number" },
+        "theme": { "type": "string", "enum": ["system", "light", "dark"] },
+        "done": { "type": "object" },
+        "read": { "type": "object" },
+        "userId": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["userId"]
+    },
+    "Habit": {
+      "title": "Habit",
+      "description": "Daily habit definition",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string", "maxLength": 140 },
+        "cat": { "type": "string", "enum": ["Health", "Mind", "Work", "Social"] },
+        "time": { "type": "string" },
+        "userId": { "type": "string" },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["name", "cat", "userId"]
+    },
+    "Task": {
+      "title": "Task",
+      "description": "To-do task item",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string", "maxLength": 200 },
+        "due": { "type": "string" },
+        "pri": { "type": "string", "enum": ["High", "Medium", "Low"] },
+        "notes": { "type": "string", "maxLength": 1000 },
+        "done": { "type": "boolean" },
+        "doneAt": { "type": "string" },
+        "userId": { "type": "string" },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["title", "pri", "done", "userId"]
+    },
+    "Goal": {
+      "title": "Goal",
+      "description": "Long-term goal and progress",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string", "maxLength": 200 },
+        "cat": { "type": "string", "enum": ["Health", "Learning", "Career", "Relationships", "Personal"] },
+        "target": { "type": "number" },
+        "prog": { "type": "number" },
+        "due": { "type": "string" },
+        "userId": { "type": "string" },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["title", "cat", "target", "userId"]
+    },
+    "Activity": {
+      "title": "Activity",
+      "description": "Logged workout or movement session",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "type": { "type": "string", "enum": ["Walking", "Running", "Strength", "Cycling", "Swimming", "Yoga"] },
+        "min": { "type": "number" },
+        "steps": { "type": "number" },
+        "km": { "type": "number" },
+        "date": { "type": "string" },
+        "userId": { "type": "string" },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["type", "date", "userId"]
+    },
+    "SleepSession": {
+      "title": "SleepSession",
+      "description": "Logged night of sleep",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "bed": { "type": "string" },
+        "wake": { "type": "string" },
+        "date": { "type": "string" },
+        "q": { "type": "string", "enum": ["1", "2", "3", "4", "5"] },
+        "notes": { "type": "string", "maxLength": 500 },
+        "userId": { "type": "string" },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["bed", "wake", "date", "q", "userId"]
+    },
+    "WaterLog": {
+      "title": "WaterLog",
+      "description": "Hydration intake entry",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "ml": { "type": "number" },
+        "date": { "type": "string" },
+        "userId": { "type": "string" },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["ml", "date", "userId"]
+    },
+    "Meal": {
+      "title": "Meal",
+      "description": "Logged meal with calories",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string", "maxLength": 150 },
+        "cat": { "type": "string", "enum": ["Breakfast", "Lunch", "Dinner", "Snack"] },
+        "kcal": { "type": "number" },
+        "date": { "type": "string" },
+        "userId": { "type": "string" },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["name", "cat", "date", "userId"]
+    },
+    "JournalEntry": {
+      "title": "JournalEntry",
+      "description": "Daily reflection entry with mood and tags",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "mood": { "type": "string", "enum": ["Great", "Good", "Okay", "Low", "Rough"] },
+        "text": { "type": "string", "maxLength": 5000 },
+        "tags": { "type": "string", "maxLength": 200 },
+        "date": { "type": "string" },
+        "userId": { "type": "string" },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["mood", "text", "date", "userId"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "User profile settings, targets, and completions"
+    },
+    "/users/{userId}/habits/{habitId}": {
+      "schema": "Habit",
+      "description": "Habits for user"
+    },
+    "/users/{userId}/tasks/{taskId}": {
+      "schema": "Task",
+      "description": "Tasks for user"
+    },
+    "/users/{userId}/goals/{goalId}": {
+      "schema": "Goal",
+      "description": "Goals for user"
+    },
+    "/users/{userId}/activity/{activityId}": {
+      "schema": "Activity",
+      "description": "Activity logs for user"
+    },
+    "/users/{userId}/sleep/{sleepId}": {
+      "schema": "SleepSession",
+      "description": "Sleep logs for user"
+    },
+    "/users/{userId}/waterLogs/{logId}": {
+      "schema": "WaterLog",
+      "description": "Water intake logs for user"
+    },
+    "/users/{userId}/meals/{mealId}": {
+      "schema": "Meal",
+      "description": "Meal logs for user"
+    },
+    "/users/{userId}/journal/{journalId}": {
+      "schema": "JournalEntry",
+      "description": "Journal entries for user"
+    }
+  }
+}
